@@ -1,0 +1,246 @@
+{
+ "_note": "Bundled fallback, shown only when the API cannot be reached. Regenerate with: npm run performance:snapshot (in the current site's project)",
+ "panels": {
+  "fund": {
+   "kind": "fund",
+   "title": "Fund Performance",
+   "period": "Since inception",
+   "audited": false,
+   "signInRequired": false,
+   "labels": {
+    "fund": "Isengard SMIDCap Opportunities Fund",
+    "spy": "S&P 500 (SPY)",
+    "rut": "Russell 2000 (^RUT)"
+   },
+   "footnote": "The track record is unaudited. Past performance may not be indicative of future results and should not be used as a basis for comparison with other investments.",
+   "sections": {
+    "chart": true,
+    "table": true,
+    "quants": false,
+    "notes": false
+   },
+   "updatedAt": null,
+   "locked": false,
+   "inception": "2026-04-09",
+   "callout": "The investment team has unstinted belief in the strategy and has employed it in a segregated mandate over the past three years. The audited returns from that mandate are shown below.",
+   "volatility": {
+    "title": "",
+    "points": []
+   },
+   "months": [
+    { "m": "2026-04", "f": 0.084, "s": 0.063, "r": 0.068 },
+    { "m": "2026-05", "f": 0.044, "s": 0.051, "r": 0.043 },
+    { "m": "2026-06", "f": 0.021, "s": -0.011, "r": 0.036 },
+    { "m": "2026-07", "f": -0.02, "s": -0.001, "r": -0.034 },
+    { "m": "2026-08", "f": 0.126, "s": 0.026, "r": 0.012 }
+   ],
+   "years": [
+    {
+     "y": "2026",
+     "months": 5,
+     "partial": true,
+     "f": 0.2750287840236798,
+     "s": 0.1325180204099179,
+     "r": 0.1281658658842879,
+     "from": "2026-04",
+     "to": "2026-08",
+     "source": "derived"
+    }
+   ],
+   "curve": {
+    "granularity": "monthly",
+    "points": [
+     { "d": "2026-04-09", "f": 0, "s": 0, "r": 0 },
+     { "d": "2026-04-30", "f": 0.08400000000000007, "s": 0.06299999999999994, "r": 0.06800000000000006 },
+     { "d": "2026-05-31", "f": 0.13169600000000004, "s": 0.11721299999999979, "r": 0.11392399999999991 },
+     { "d": "2026-06-30", "f": 0.15546161599999997, "s": 0.10492365699999984, "r": 0.15402526399999994 },
+     { "d": "2026-07-31", "f": 0.13235238368000002, "s": 0.10381873334299985, "r": 0.114788405024 },
+     { "d": "2026-08-31", "f": 0.2750287840236798, "s": 0.1325180204099179, "r": 0.1281658658842879 }
+    ]
+   },
+   "headline": {
+    "totalReturn": 0.2750287840236798,
+    "cagr": null,
+    "stdevMonthly": 0.056356011214421485,
+    "sharpe": null,
+    "maxDrawdown": -0.019999999999999907,
+    "drawdownFrom": "2026-06",
+    "drawdownTo": "2026-07",
+    "published": {
+     "totalReturn": false,
+     "cagr": false,
+     "stdevMonthly": false,
+     "sharpe": false,
+     "maxDrawdown": false
+    },
+    "vsSpy": 0.14251076361376191,
+    "vsRut": 0.1468629181393919
+   },
+   "series": {
+    "fund": {
+     "totalReturn": 0.2750287840236798,
+     "cagr": null,
+     "stdevMonthly": 0.056356011214421485,
+     "stdevAnnual": 0.19522294947059887,
+     "sharpe": null,
+     "maxDrawdown": -0.019999999999999907,
+     "drawdownFrom": "2026-06",
+     "drawdownTo": "2026-07",
+     "best": 0.126,
+     "worst": -0.02,
+     "positive": 4,
+     "months": 5
+    },
+    "spy": {
+     "totalReturn": 0.1325180204099179,
+     "cagr": null,
+     "stdevMonthly": 0.031981244503614926,
+     "stdevAnnual": 0.1107862807390879,
+     "sharpe": null,
+     "maxDrawdown": -0.011988999999999916,
+     "drawdownFrom": "2026-05",
+     "drawdownTo": "2026-07",
+     "best": 0.063,
+     "worst": -0.011,
+     "positive": 3,
+     "months": 5
+    },
+    "rut": {
+     "totalReturn": 0.1281658658842879,
+     "cagr": null,
+     "stdevMonthly": 0.038548670534792766,
+     "stdevAnnual": 0.13353651186098878,
+     "sharpe": null,
+     "maxDrawdown": -0.03399999999999992,
+     "drawdownFrom": "2026-06",
+     "drawdownTo": "2026-07",
+     "best": 0.068,
+     "worst": -0.034,
+     "positive": 4,
+     "months": 5
+    }
+   },
+   "record": {
+    "from": "2026-04-09",
+    "to": "2026-08-31",
+    "firstMonth": "2026-04",
+    "lastMonth": "2026-08",
+    "months": 5,
+    "annualised": false
+   },
+   "riskFree": 0.048
+  },
+  "team": {
+   "kind": "team",
+   "title": "Team Track Record",
+   "period": "Segregated mandate · CY23–CY25",
+   "audited": true,
+   "signInRequired": false,
+   "labels": {
+    "fund": "Isengard Cap (segregated mandate)",
+    "spy": "S&P 500 (SPY)",
+    "rut": "Russell 2000 (^RUT)"
+   },
+   "footnote": "The track record is audited and reflects a segregated mandate managed by the team over the past three years. It is not the performance of the Isengard SMIDCap Opportunities Fund. Past performance may not be indicative of future results and should not be used as a basis for comparison with other investments.",
+   "sections": {
+    "chart": true,
+    "table": true,
+    "quants": true,
+    "notes": true
+   },
+   "updatedAt": null,
+   "locked": false,
+   "inception": "",
+   "callout": "The team has delivered a total return of {totalReturn} and compounded capital at a {cagr} CAGR (Sharpe ratio of {sharpe}).",
+   "volatility": {
+    "title": "Distinguishing volatility from risk",
+    "points": [
+     "Maximum drawdown of {maxDrawdown} ({drawdownFrom} to {drawdownTo}).",
+     "Volatility is endemic to the strategy and is magnified by limited institutional sponsorship and lack of passive flows.",
+     "However, increasing the holding period is the best cure for volatility, while business quality and defensive valuations mitigate downside risk."
+    ]
+   },
+   "months": [],
+   "years": [
+    { "y": "2023", "f": 0.13, "s": 0.24, "r": 0.15, "partial": false, "months": 12, "source": "published" },
+    { "y": "2024", "f": 0.88, "s": 0.23, "r": 0.1, "partial": false, "months": 12, "source": "published" },
+    { "y": "2025", "f": 0.56, "s": 0.16, "r": 0.11, "partial": false, "months": 12, "source": "published" }
+   ],
+   "curve": {
+    "granularity": "none",
+    "points": []
+   },
+   "headline": {
+    "totalReturn": 2.311,
+    "cagr": 0.49,
+    "stdevMonthly": 0.099,
+    "sharpe": 1.2,
+    "maxDrawdown": -0.286,
+    "drawdownFrom": "2023-02",
+    "drawdownTo": "2023-10",
+    "published": {
+     "totalReturn": true,
+     "cagr": true,
+     "stdevMonthly": true,
+     "sharpe": true,
+     "maxDrawdown": true
+    },
+    "vsSpy": 1.5417680000000002,
+    "vsRut": 1.90685
+   },
+   "series": {
+    "fund": {
+     "totalReturn": 2.3140639999999997,
+     "cagr": 0.49091756164855394,
+     "stdevMonthly": null,
+     "stdevAnnual": null,
+     "sharpe": null,
+     "maxDrawdown": null,
+     "drawdownFrom": null,
+     "drawdownTo": null,
+     "best": null,
+     "worst": null,
+     "positive": null,
+     "months": 0
+    },
+    "spy": {
+     "totalReturn": 0.7692319999999997,
+     "cagr": 0.20946952135321162,
+     "stdevMonthly": null,
+     "stdevAnnual": null,
+     "sharpe": null,
+     "maxDrawdown": null,
+     "drawdownFrom": null,
+     "drawdownTo": null,
+     "best": null,
+     "worst": null,
+     "positive": null,
+     "months": 0
+    },
+    "rut": {
+     "totalReturn": 0.40415,
+     "cagr": 0.11979322288107741,
+     "stdevMonthly": null,
+     "stdevAnnual": null,
+     "sharpe": null,
+     "maxDrawdown": null,
+     "drawdownFrom": null,
+     "drawdownTo": null,
+     "best": null,
+     "worst": null,
+     "positive": null,
+     "months": 0
+    }
+   },
+   "record": {
+    "from": "2023-01-01",
+    "to": "2025-12-31",
+    "firstMonth": "2023-01",
+    "lastMonth": "2025-12",
+    "months": 36,
+    "annualised": true
+   },
+   "riskFree": 0.048
+  }
+ }
+}

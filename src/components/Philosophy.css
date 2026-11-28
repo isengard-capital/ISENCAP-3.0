@@ -1,0 +1,340 @@
+.strat {
+  overflow: hidden;
+}
+
+.strat__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.strat__top .sh {
+  max-width: 720px;
+}
+
+/* round arrow buttons — the way forward is lit */
+.strat__arrows {
+  display: flex;
+  flex: none;
+  gap: 12px;
+}
+
+.strat__arrow {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.4s ease,
+    opacity 0.3s ease,
+    transform 0.4s var(--ease);
+}
+
+.strat__arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.strat__arrow:last-child:not(:disabled),
+.strat__arrow:not(:disabled):hover {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  box-shadow: var(--shadow-btn);
+}
+
+.strat__arrow:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.strat__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ── The row of cards ─────────────────────────────────────────────────── */
+.strat__view {
+  position: relative;
+  margin-top: clamp(40px, 6vh, 64px);
+  padding: 24px 0 36px;
+  perspective: 2000px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  outline-offset: -8px;
+}
+
+.strat__view:active {
+  cursor: grabbing;
+}
+
+.strat__track {
+  --drag: 0;
+  display: grid;
+  grid-template-areas: 'stack';
+  justify-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+
+.pcard {
+  --o: 0;
+  --a: 0;
+  --x: calc(var(--o) + var(--drag));
+  grid-area: stack;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(26px, 3.4vw, 52px);
+  width: min(1020px, 78vw);
+  padding: clamp(26px, 3.4vw, 50px);
+  border-radius: 30px;
+  background:
+    radial-gradient(80% 70% at 100% 0%, rgba(37, 99, 235, 0.28), transparent 62%),
+    radial-gradient(60% 60% at 0% 100%, rgba(139, 92, 246, 0.16), transparent 62%),
+    linear-gradient(160deg, #0b1636, #050b22);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 40px 100px -40px rgba(37, 99, 235, 0.6);
+  transform: translateX(calc(var(--x) * 78%)) scale(calc(1 - min(var(--a), 1) * 0.12)) rotateY(calc(var(--x) * -18deg));
+  opacity: calc(1 - min(var(--a), 1) * 0.5);
+  filter: brightness(calc(1 - min(var(--a), 1) * 0.4));
+  z-index: calc(10 - var(--a));
+  transition:
+    transform 0.9s var(--ease),
+    opacity 0.6s ease,
+    filter 0.6s ease;
+}
+
+.pcard:not(.is-active) {
+  cursor: pointer;
+}
+
+.strat__track.is-dragging .pcard {
+  transition: none;
+}
+
+.pcard__side {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.pcard__top {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.pcard__no {
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pcard__plate {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--signal-label);
+}
+
+.pcard__title {
+  font-size: clamp(1.5rem, 1rem + 1.2vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.pcard__lede {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+.pcard__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pcard__tags li {
+  padding: 8px 16px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--fg-2);
+}
+
+.pcard__body {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.pcard__p {
+  font-size: 0.98rem;
+  line-height: 1.78;
+  color: var(--fg-2);
+}
+
+/* the small drawings */
+.pg {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  overflow: visible;
+}
+
+.pg__grid line {
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1;
+}
+
+.pg__axis,
+.pg__mark {
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1;
+}
+
+.pg__mark {
+  stroke-dasharray: 3 4;
+}
+
+.pg__line {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s var(--ease) 0.3s;
+}
+
+.pg__line--late {
+  transition-delay: 1s;
+}
+
+.pcard.is-active .pg__line {
+  stroke-dashoffset: 0;
+}
+
+.pg__area {
+  fill: rgba(var(--cyan-rgb), 0.12);
+  opacity: 0;
+  transition: opacity 1s ease 0.7s;
+}
+
+.pg__loss {
+  fill: rgba(var(--neg-rgb), 0.16);
+  opacity: 0;
+  transition: opacity 1s ease 0.7s;
+}
+
+.pcard.is-active .pg__area,
+.pcard.is-active .pg__loss {
+  opacity: 1;
+}
+
+.pg__dash {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 5;
+}
+
+.pg__dash--faint {
+  opacity: 0.5;
+}
+
+.pg__end {
+  fill: var(--bg);
+  stroke: var(--cyan);
+  stroke-width: 2;
+}
+
+/* ── Under the row: the three pillars, and what they hold up ──────────── */
+.strat__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.strat__pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.strat__pager button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--fg-3);
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.strat__pager button span {
+  color: var(--fg-4);
+}
+
+.strat__pager button:hover {
+  color: var(--fg);
+}
+
+.strat__pager button.is-active {
+  color: var(--fg);
+  border-color: rgba(var(--cyan-rgb), 0.6);
+  background: rgba(var(--cyan-rgb), 0.08);
+}
+
+.strat__pager button.is-active span {
+  color: var(--cyan);
+}
+
+.strat__roof {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+@media (max-width: 900px) {
+  .strat__top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pcard {
+    grid-template-columns: 1fr;
+    width: calc(100vw - var(--gutter) * 2);
+    transform: translateX(calc(var(--x) * 106%)) scale(calc(1 - min(var(--a), 1) * 0.08));
+  }
+}

@@ -1,0 +1,23 @@
+# Render Blueprint for the ALTERNATIVE Isengard Capital site (Vite static build).
+#
+# Deploy it as a second static site next to the current one (for example
+# alt.isengardcap.com or isencap-alt.onrender.com). It talks to the SAME API —
+# set VITE_API_URL in the Render dashboard before the first build.
+#
+# The site stays unlisted exactly like the current one: index.html carries the
+# robots meta tag, and the header below covers every other file on the host.
+
+services:
+  - type: web
+    name: isencap-alt
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow, noarchive, nosnippet, noimageindex

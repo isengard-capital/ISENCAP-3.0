@@ -1,0 +1,736 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Performance editor (administrators) — the same class names as the current
+   site, set in the alternative design's mist, ink and signal.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.pa {
+  display: grid;
+  gap: 18px;
+  color: var(--ink);
+}
+
+.pa--loading {
+  padding: 32px 0;
+  color: var(--ink-3);
+}
+
+/* ── toolbar ──────────────────────────────────────────────────────────── */
+.pa-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  padding: 10px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(239, 233, 221, 0.063);
+  background: rgba(10, 21, 19, 0.9);
+  box-shadow: var(--shadow-lift);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.pa-seg {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--mist);
+}
+
+.pa-seg button {
+  position: relative;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: var(--t-sm);
+  font-weight: 560;
+  color: var(--ink-3);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.pa-seg button:hover {
+  color: var(--ink);
+}
+
+.pa-seg button.is-on {
+  background: var(--ink);
+  color: var(--mist);
+}
+
+.pa-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: #d39b2a;
+  vertical-align: 1px;
+}
+
+.pa-bar__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font-size: var(--t-xs);
+  color: var(--ink-3);
+}
+
+.pa-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--signal-soft);
+  font-size: var(--t-xs);
+  font-weight: 560;
+  color: var(--signal-ink);
+}
+
+.pa-pill--warn {
+  background: rgba(211, 155, 42, 0.14);
+  color: var(--warn);
+}
+
+.pa-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ── messages ─────────────────────────────────────────────────────────── */
+.pa-msg {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--rule-2);
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.pa-msg--ok {
+  border-color: rgba(var(--signal-rgb), 0.35);
+  background: var(--signal-soft);
+  color: var(--ink);
+}
+
+.pa-msg--info {
+  border-color: rgba(143, 176, 238, 0.4);
+  background: rgba(143, 176, 238, 0.08);
+}
+
+.pa-msg--warn {
+  margin-top: 12px;
+  border-color: rgba(211, 155, 42, 0.4);
+  background: rgba(211, 155, 42, 0.08);
+  color: var(--ink);
+}
+
+.pa-msg--error {
+  border-color: rgba(var(--neg-rgb), 0.35);
+  background: rgba(var(--neg-rgb), 0.05);
+  color: var(--ink);
+}
+
+.pa-link {
+  font-weight: 600;
+  color: var(--signal-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── cards ────────────────────────────────────────────────────────────── */
+.pa-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .pa-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pa-card {
+  min-width: 0;
+  padding: 20px 22px 22px;
+  border-radius: 22px;
+  border: 1px solid rgba(239, 233, 221, 0.063);
+  background: rgba(239, 233, 221, 0.046);
+  box-shadow: 0 1px 0 rgba(239, 233, 221, 0.056) inset;
+}
+
+.pa-card--wide {
+  grid-column: 1 / -1;
+}
+
+.pa-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 14px;
+}
+
+.pa-card__head h4 {
+  font-size: var(--t-base);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.pa-card__head p {
+  max-width: 62ch;
+  margin-top: 4px;
+  font-size: var(--t-sm);
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.pa-card__head code {
+  font-size: var(--t-xs);
+  word-spacing: 0.3em;
+  color: var(--signal-ink);
+}
+
+.pa-templates {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-xs);
+  color: var(--ink-3);
+}
+
+.pa-templates button {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-2);
+  font-size: var(--t-xs);
+  color: var(--ink);
+  transition: border-color 0.25s ease;
+}
+
+.pa-templates button:hover {
+  border-color: var(--ink);
+}
+
+/* ── import ───────────────────────────────────────────────────────────── */
+.pa-import {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 14px;
+}
+
+@media (max-width: 760px) {
+  .pa-import {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pa-drop {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  min-height: 160px;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1.5px dashed var(--rule-2);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.pa-drop svg {
+  width: 26px;
+  height: 26px;
+  color: var(--signal);
+}
+
+.pa-drop strong {
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.pa-drop span {
+  font-size: var(--t-xs);
+  color: var(--ink-3);
+}
+
+.pa-drop:hover,
+.pa-drop.is-over {
+  border-color: var(--signal);
+  background: var(--signal-soft);
+}
+
+.pa-paste {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.pa-paste label {
+  font-size: var(--t-xs);
+  color: var(--ink-3);
+}
+
+.pa-paste textarea,
+.pa-field input,
+.pa-field select,
+.pa-field textarea,
+.pa-grid input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--rule-2);
+  background: var(--field);
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.3s var(--ease);
+}
+
+.pa-paste textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--t-xs);
+  resize: vertical;
+}
+
+.pa-paste textarea:focus,
+.pa-field input:focus,
+.pa-field select:focus,
+.pa-field textarea:focus,
+.pa-grid input:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(var(--signal-rgb), 0.15);
+}
+
+.pa-detect {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.pa-detect__line,
+.pa-detect__note {
+  font-size: var(--t-sm);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.pa-detect__note {
+  color: var(--ink-3);
+}
+
+.pa-detect__note em {
+  font-style: normal;
+  color: var(--signal-ink);
+}
+
+.pa-detect__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.pa-detect__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pa-mini {
+  width: 100%;
+  max-width: 560px;
+  border-collapse: collapse;
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.pa-mini th,
+.pa-mini td {
+  padding: 5px 10px;
+  border-bottom: 1px dashed var(--rule);
+  text-align: right;
+}
+
+.pa-mini th:first-child,
+.pa-mini td:first-child {
+  text-align: left;
+}
+
+.pa-mini th {
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.pa-mini__gap td {
+  text-align: center !important;
+  color: var(--ink-3);
+}
+
+/* ── fields ───────────────────────────────────────────────────────────── */
+.pa-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pa-field > span {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.pa-field small {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.pa-field--full {
+  grid-column: 1 / -1;
+}
+
+.pa-field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.pa-field--pub em {
+  font-size: var(--t-xs);
+  font-style: normal;
+  color: var(--ink-3);
+}
+
+.pa-pub {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.pa-words {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px 14px;
+}
+
+.pa-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pa-check input {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  accent-color: var(--signal);
+}
+
+.pa-check small {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--t-xs);
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+/* ── return grids ─────────────────────────────────────────────────────── */
+.pa-grid-wrap {
+  overflow-x: auto;
+}
+
+.pa-grid {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pa-grid th {
+  padding: 0 6px 8px;
+  font-size: var(--t-xs);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+
+.pa-grid td {
+  padding: 3px 4px;
+}
+
+.pa-grid input {
+  min-width: 74px;
+  padding: 7px 9px;
+  text-align: right;
+}
+
+.pa-grid td:first-child input {
+  min-width: 140px;
+  text-align: left;
+  color-scheme: light;
+}
+
+.pa-grid input.is-bad {
+  border-color: var(--neg);
+}
+
+.pa-x {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--ink-3);
+}
+
+.pa-x:hover {
+  color: var(--neg);
+  background: rgba(var(--neg-rgb), 0.08);
+}
+
+.pa-add {
+  margin-top: 10px;
+  padding: 7px 12px;
+  border-radius: 11px;
+  border: 1px dashed var(--rule-2);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--signal-ink);
+}
+
+.pa-add:hover {
+  border-color: var(--signal);
+  background: var(--signal-soft);
+}
+
+.pa-empty {
+  font-size: var(--t-sm);
+  color: var(--ink-3);
+}
+
+.pa-daily {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: var(--t-xs);
+  color: var(--ink-3);
+}
+
+.pa-daily strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: var(--t-xs);
+  color: var(--ink);
+}
+
+/* ── preview ──────────────────────────────────────────────────────────── */
+.pa-preview {
+  display: grid;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.pa-preview__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pa-preview__head h4 {
+  font-size: var(--t-base);
+  font-weight: 600;
+}
+
+.pa-preview__head span {
+  font-size: var(--t-xs);
+  color: var(--ink-3);
+}
+
+.pa-preview__stage {
+  padding: 0;
+}
+
+/* ── show on the website ──────────────────────────────────────────────── */
+.pa-show__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.pa-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--rule-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.pa-toggle input {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  accent-color: var(--signal);
+}
+
+.pa-toggle small {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--t-xs);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.pa-toggle.is-on,
+.pa-toggle.is-fixed {
+  border-color: rgba(var(--signal-rgb), 0.4);
+  background: var(--signal-soft);
+}
+
+.pa-toggle.is-fixed {
+  cursor: default;
+  opacity: 0.75;
+}
+
+/* ── the editor sheet, opened from the Performance section ────────────── */
+.perf-editor {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: stretch;
+}
+
+.perf-editor__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: perf-editor-fade 0.35s ease both;
+}
+
+.perf-editor__sheet {
+  position: relative;
+  margin: clamp(0px, 2vw, 28px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 28px;
+  border: 1px solid rgba(239, 233, 221, 0.063);
+  background:
+    radial-gradient(60% 40% at 100% 0%, rgba(var(--brass-rgb), 0.08), transparent 70%),
+    var(--bg-2);
+  box-shadow: 0 60px 120px -50px rgba(0, 0, 0, 0.96);
+  animation: perf-editor-rise 0.6s var(--ease) both;
+}
+
+.perf-editor__sheet:focus {
+  outline: none;
+}
+
+.perf-editor__head {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px clamp(16px, 2.4vw, 32px);
+  border-bottom: 1px solid var(--rule);
+  background: rgba(10, 21, 19, 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.perf-editor__kicker {
+  font-size: var(--t-xs);
+  font-weight: 560;
+  color: var(--signal-ink);
+}
+
+.perf-editor__head h2 {
+  font-size: var(--t-lg);
+  font-weight: 500;
+  font-stretch: 92%;
+  letter-spacing: -0.02em;
+}
+
+.perf-editor__close {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--rule-2);
+  color: var(--ink);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.perf-editor__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.perf-editor__close:hover {
+  background: var(--ink);
+  color: var(--mist);
+}
+
+.perf-editor__body {
+  padding: clamp(14px, 2vw, 28px) clamp(14px, 2.4vw, 32px) 40px;
+}
+
+/* the toolbar sticks under the sheet's own header */
+.perf-editor .pa-bar {
+  top: 82px;
+}
+
+@keyframes perf-editor-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes perf-editor-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perf-editor__scrim,
+  .perf-editor__sheet {
+    animation: none;
+  }
+}

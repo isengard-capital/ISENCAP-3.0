@@ -1,0 +1,157 @@
+/* ── HUD: vertical readouts in the page margins (desktop only) ─────────── */
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  font-size: 11px;
+  font-weight: 500;
+  font-stretch: 86%;
+  line-height: 1;
+  color: var(--ink-3);
+  opacity: 0;
+  transition:
+    opacity 0.8s var(--ease),
+    color 0.6s ease;
+}
+
+.hud.is-on {
+  opacity: 1;
+}
+
+html.is-dark-foot .hud {
+  color: var(--on-abyss-3);
+}
+
+/* left margin — the chapter, read from bottom to top */
+.hud__chapter {
+  position: absolute;
+  left: calc(var(--gutter) / 2);
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+  white-space: nowrap;
+}
+
+.hud__no {
+  font-weight: 650;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.6s ease;
+}
+
+html.is-dark-foot .hud__no {
+  color: var(--on-abyss);
+}
+
+/* a short rule between the number and the name */
+.hud__no::after {
+  content: '';
+  display: inline-block;
+  inline-size: 22px;
+  block-size: 1px;
+  margin-inline-start: 12px;
+  vertical-align: middle;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.hud__name {
+  display: inline-block;
+  animation: hud-in 0.7s var(--ease);
+}
+
+/* right margin — page progress over the clock, read from top to bottom */
+.hud__side {
+  position: absolute;
+  right: calc(var(--gutter) / 2);
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  transform: translateX(50%);
+}
+
+.hud__track {
+  position: relative;
+  width: 1px;
+  height: 84px;
+  background: rgba(var(--ink-rgb), 0.16);
+  overflow: hidden;
+}
+
+html.is-dark-foot .hud__track {
+  background: rgba(231, 240, 235, 0.18);
+}
+
+.hud__bar {
+  position: absolute;
+  inset: 0;
+  background: var(--signal);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+html.is-dark-foot .hud__bar {
+  background: var(--signal-bright);
+}
+
+.hud__clock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+
+.hud__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 0 rgba(var(--signal-rgb), 0.5);
+  animation: hud-pulse 2.4s ease-out infinite;
+}
+
+.hud__time {
+  font-weight: 650;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+html.is-dark-foot .hud__time {
+  color: var(--on-abyss);
+}
+
+@keyframes hud-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes hud-pulse {
+  70% {
+    box-shadow: 0 0 0 7px rgba(var(--signal-rgb), 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--signal-rgb), 0);
+  }
+}
+
+@media (max-width: 1099px) {
+  .hud {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud__dot,
+  .hud__name {
+    animation: none;
+  }
+}

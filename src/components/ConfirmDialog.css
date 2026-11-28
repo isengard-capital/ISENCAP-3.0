@@ -1,0 +1,174 @@
+/* ── Confirm dialog (sign out, delete, disable…) ──────────────────────── */
+
+.confirm {
+  position: fixed;
+  inset: 0;
+  z-index: 250; /* above the portal (80), the editor (90) and the gate (200) */
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.confirm__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  backdrop-filter: blur(6px) saturate(1.1);
+  cursor: default;
+  animation: cf-fade 0.35s ease both;
+}
+
+.confirm__card {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  width: min(440px, 100%);
+  padding: 30px 30px 26px;
+  border-radius: 26px;
+  background: var(--paper);
+  border: 1px solid rgba(239, 233, 221, 0.063);
+  box-shadow:
+    0 1px 0 rgba(239, 233, 221, 0.072) inset,
+    0 50px 100px -40px rgba(0, 0, 0, 0.96);
+  animation: cf-rise 0.5s var(--ease) both;
+}
+
+.confirm__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 6px;
+  border-radius: 15px;
+}
+
+.confirm__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.confirm__card--danger .confirm__icon {
+  background: rgba(var(--neg-rgb), 0.09);
+  color: var(--neg);
+}
+
+.confirm__card--accent .confirm__icon {
+  background: var(--signal-soft);
+  color: var(--signal);
+}
+
+.confirm__title {
+  font-size: var(--t-lg);
+  font-weight: 500;
+  font-stretch: 92%;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.confirm__body {
+  font-size: var(--t-sm);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.confirm__detail {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--mist);
+  font-size: var(--t-sm);
+  font-weight: 560;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.confirm__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.confirm__btn {
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: var(--t-sm);
+  font-weight: 560;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s var(--ease);
+}
+
+.confirm__btn--ghost {
+  border: 1px solid var(--rule-2);
+  color: var(--ink);
+}
+
+.confirm__btn--ghost:hover {
+  border-color: var(--ink);
+}
+
+.confirm__btn--go {
+  color: var(--on-brass);
+}
+
+.confirm__card--danger .confirm__btn--go {
+  background: var(--neg);
+}
+
+.confirm__card--danger .confirm__btn--go:hover {
+  background: #ffa497;
+}
+
+.confirm__card--accent .confirm__btn--go {
+  background: var(--ink);
+  color: var(--mist);
+}
+
+.confirm__card--accent .confirm__btn--go:hover {
+  background: var(--signal);
+  color: var(--on-brass);
+}
+
+.confirm__btn:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+@keyframes cf-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+@media (max-width: 480px) {
+  .confirm__actions {
+    flex-direction: column-reverse;
+  }
+
+  .confirm__btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm__backdrop,
+  .confirm__card {
+    animation: none;
+  }
+}

@@ -1,0 +1,180 @@
+/* one large glass panel: the invitation on the left, sign-in on the right */
+.ccard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(36px, 5vw, 96px);
+  padding: clamp(28px, 4.4vw, 64px);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  transform: translateY(50px);
+  transition:
+    opacity 1s var(--ease),
+    transform 1.2s var(--ease);
+}
+
+.ccard.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.ccard__info {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 22px;
+}
+
+.ccard__title {
+  font-size: clamp(2.6rem, 1.2rem + 3.6vw, 4.4rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.ccard__intro {
+  max-width: 34em;
+  font-size: var(--t-md);
+  line-height: 1.75;
+  color: var(--fg-2);
+}
+
+.ccard__reach {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  margin-top: 6px;
+}
+
+.ccard__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(1.2rem, 0.9rem + 0.9vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--sky);
+  transition: color 0.3s ease;
+}
+
+.ccard__email svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.4s var(--ease);
+}
+
+.ccard__email:hover {
+  color: var(--fg);
+}
+
+.ccard__email:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.ccard__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--fg-2);
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.ccard__copy:hover {
+  border-color: var(--cyan);
+  color: var(--fg);
+}
+
+.ccard__copy svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ccard__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+  margin-top: 10px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.ccard__block {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.ccard__block h3 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--signal-label);
+}
+
+.ccard__block address,
+.ccard__block p {
+  display: grid;
+  font-size: 0.95rem;
+  font-style: normal;
+  line-height: 1.65;
+  color: var(--fg-2);
+}
+
+.ccard__time {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.85rem !important;
+  color: var(--fg-3) !important;
+}
+
+.ccard__live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pos);
+  box-shadow: 0 0 10px var(--pos);
+  animation: live 2s ease-in-out infinite;
+}
+
+@keyframes live {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.ccard__clock {
+  font-weight: 600;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.ccard__login {
+  align-self: center;
+}
+
+@media (max-width: 1000px) {
+  .ccard {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .ccard__cols {
+    grid-template-columns: 1fr;
+  }
+}

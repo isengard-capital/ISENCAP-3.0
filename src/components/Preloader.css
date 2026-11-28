@@ -1,0 +1,168 @@
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  transition:
+    opacity 0.8s var(--ease-io),
+    visibility 0s linear 0.8s;
+}
+
+.boot.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.boot__stage {
+  position: relative;
+  width: 1px;
+  height: 1px;
+}
+
+/* three streaks of light flying in to meet in the middle */
+.boot__streak {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(90px, 14vmin, 160px);
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #ffffff, rgba(103, 232, 249, 0.9) 22%, rgba(103, 232, 249, 0));
+  box-shadow: 0 0 12px rgba(103, 232, 249, 0.6);
+  opacity: 0;
+  animation: boot-streak 1.15s var(--ease-io) forwards;
+}
+
+.boot__streak--a {
+  --a: 212deg;
+  animation-delay: 0.1s;
+}
+
+.boot__streak--b {
+  --a: -34deg;
+  animation-delay: 0.22s;
+}
+
+.boot__streak--c {
+  --a: 98deg;
+  animation-delay: 0.32s;
+}
+
+@keyframes boot-streak {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(58vmin) scaleX(0.35);
+  }
+  18% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateX(0) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(0) scaleX(0);
+  }
+}
+
+.boot__flash {
+  position: absolute;
+  left: -90px;
+  top: -90px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(103, 232, 249, 0.55), rgba(37, 99, 235, 0.18) 40%, rgba(37, 99, 235, 0) 70%);
+  opacity: 0;
+  transform: scale(0.2);
+  animation: boot-flash 1.4s var(--ease) 1.05s forwards;
+}
+
+@keyframes boot-flash {
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.35;
+    transform: scale(1.5);
+  }
+}
+
+.boot__tower {
+  position: absolute;
+  left: -22px;
+  top: -60px;
+  width: 44px;
+  max-width: none; /* the stage is a 1px point */
+  height: 120px;
+  fill: #ffffff;
+  filter: drop-shadow(0 0 16px rgba(103, 232, 249, 0.55));
+  opacity: 0;
+  transform: scale(0.82);
+  animation: boot-tower 0.9s var(--ease) 1.05s forwards;
+}
+
+@keyframes boot-tower {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.boot.is-leaving .boot__tower {
+  transition:
+    transform 0.8s var(--ease-io),
+    opacity 0.6s ease;
+  transform: scale(1.2);
+  opacity: 0;
+}
+
+.boot__bar {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(60px, 12vh, 120px);
+  width: 160px;
+  height: 2px;
+  margin-left: -80px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.boot__bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--blue), var(--cyan), var(--violet));
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+
+.boot__name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(clamp(60px, 12vh, 120px) - 34px);
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+}
+
+/* a second visit in the session, or "reduce motion": just the mark */
+.boot.is-quick .boot__streak,
+.boot.is-quick .boot__flash {
+  display: none;
+}
+
+.boot.is-quick .boot__tower {
+  animation-duration: 0.3s;
+  animation-delay: 0s;
+}

@@ -1,0 +1,357 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'head head'
+    'main fund';
+  align-items: end;
+  gap: 30px 48px;
+  padding-top: calc(var(--header-h) + 40px);
+  padding-bottom: clamp(96px, 14vh, 140px);
+  will-change: transform, opacity;
+}
+
+.hero__head {
+  grid-area: head;
+}
+
+.hero__main {
+  grid-area: main;
+}
+
+.hero__fund {
+  grid-area: fund;
+}
+
+.hero__firm {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--fg-3);
+}
+
+.hero__pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+.hero__pulse::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid var(--cyan);
+  animation: hero-pulse 2.4s var(--ease) infinite;
+}
+
+@keyframes hero-pulse {
+  from {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+.hero__title {
+  display: grid;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.hero__line {
+  display: block;
+  font-size: clamp(2.5rem, 1rem + 4.3vw, 5.2rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+/* each word rises out of its own mask */
+.hero__mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.hero__w {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 1.3s var(--ease);
+  transition-delay: calc(0.1s + var(--i) * 80ms);
+}
+
+.hero.is-in .hero__w {
+  transform: none;
+}
+
+.hero__sub {
+  display: block;
+  font-size: clamp(1.45rem, 0.7rem + 2.1vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--fg-3);
+}
+
+.hero__sub em {
+  font-style: normal;
+  color: var(--fg);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+.hero__lead {
+  display: grid;
+  gap: 12px;
+  max-width: 35em;
+}
+
+.hero__p {
+  font-size: clamp(1rem, 0.92rem + 0.25vw, 1.14rem);
+  line-height: 1.8;
+  color: var(--fg-3);
+}
+
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 32px;
+  margin-top: 36px;
+}
+
+/* the flagship fund, in a small glass card on the right */
+.hero__fund {
+  display: grid;
+  gap: 14px;
+  width: 340px;
+  padding: 24px 26px 22px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--glow);
+}
+
+.hero__fund-k {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--signal-label);
+}
+
+.hero__fund-year {
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__fund-name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.hero__fund-rows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 18px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.hero__fund-rows dt {
+  font-size: 0.72rem;
+  color: var(--fg-4);
+}
+
+.hero__fund-rows dd {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.hero__fund-link {
+  justify-self: start;
+  font-size: 0.85rem;
+}
+
+/* the entrance, after the words */
+.hero__firm,
+.hero__sub,
+.hero__lead,
+.hero__ctas,
+.hero__fund,
+.hero__scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 1s var(--ease),
+    transform 1.2s var(--ease);
+}
+
+.hero__firm {
+  transition-delay: 0s;
+}
+
+.hero__sub {
+  transition-delay: 0.45s;
+}
+
+.hero__lead {
+  transition-delay: 0.6s;
+}
+
+.hero__ctas {
+  transition-delay: 0.72s;
+}
+
+.hero__fund {
+  transition-delay: 0.85s;
+}
+
+.hero__scroll {
+  transition-delay: 1.1s;
+}
+
+.hero.is-in .hero__firm,
+.hero.is-in .hero__sub,
+.hero.is-in .hero__lead,
+.hero.is-in .hero__ctas,
+.hero.is-in .hero__fund {
+  opacity: 1;
+  transform: none;
+}
+
+.hero.is-in .hero__scroll {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+/* "Scroll", spaced wide, over a line with a falling spark */
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  transform: translate(-50%, 22px);
+}
+
+.hero__scroll span {
+  padding-left: 0.75em;
+  font-size: 0.68rem;
+  letter-spacing: 0.75em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.hero__scroll i {
+  position: relative;
+  width: 1px;
+  height: 46px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.hero__scroll i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -16px;
+  width: 1px;
+  height: 16px;
+  background: linear-gradient(180deg, rgba(6, 182, 212, 0), var(--cyan));
+  animation: hero-drop 2s var(--ease-io) infinite;
+}
+
+@keyframes hero-drop {
+  to {
+    transform: translateY(62px);
+  }
+}
+
+/* ── Smaller screens ──────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'head'
+      'main'
+      'fund';
+    gap: 30px;
+  }
+
+  .hero__fund {
+    width: min(100%, 420px);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero__inner {
+    padding-bottom: 64px;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+
+  .hero__line {
+    font-size: clamp(2.2rem, 1rem + 6vw, 3rem);
+  }
+
+  .hero__sub {
+    font-size: 1.4rem;
+  }
+
+  .hero__ctas {
+    gap: 18px 26px;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 1101px) {
+  .hero__inner {
+    row-gap: 22px;
+  }
+
+  .hero__p {
+    line-height: 1.7;
+  }
+
+  .hero__ctas {
+    margin-top: 26px;
+  }
+}

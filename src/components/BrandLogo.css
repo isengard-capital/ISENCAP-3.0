@@ -1,0 +1,16 @@
+:where(.brand) {
+  display: block;
+  height: 44px;
+  width: auto;
+  aspect-ratio: 349 / 229;
+  overflow: visible;
+  color: var(--ink);
+}
+
+.brand__mark {
+  fill: currentColor;
+}
+
+.brand__brush {
+  opacity: 0.92;
+}

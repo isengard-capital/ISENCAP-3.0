@@ -1,0 +1,405 @@
+.proc {
+  position: relative;
+}
+
+/* ── The pinned story ─────────────────────────────────────────────────── */
+.proc__pin {
+  height: calc(100vh + var(--n, 7) * 55vh);
+}
+
+.proc__sticky {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 40px;
+  height: 100vh;
+  padding-top: calc(var(--header-h) * 0.6);
+}
+
+.proc__copy {
+  display: grid;
+  gap: 28px;
+  max-width: 560px;
+}
+
+/* "— Bottom-up. Fundamental. Relentless." */
+.proc__note {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.proc__note i {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+}
+
+.proc__now {
+  display: grid;
+  gap: 8px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.proc__count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--fg-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.proc__count span {
+  color: var(--cyan);
+}
+
+.proc__name {
+  font-size: var(--t-lg);
+  font-weight: 600;
+}
+
+.proc__dots {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proc__dots button {
+  display: block;
+  width: 20px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  transition:
+    width 0.5s var(--ease),
+    background-color 0.4s ease;
+}
+
+.proc__dots button.is-done {
+  background: rgba(var(--cyan-rgb), 0.55);
+}
+
+.proc__dots button.is-active {
+  width: 44px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+}
+
+/* ── The phone ────────────────────────────────────────────────────────── */
+.proc__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  perspective: 1800px;
+}
+
+.phone {
+  --ry: -22deg;
+  --rz: 4deg;
+  position: relative;
+  width: clamp(250px, 21vw, 320px);
+  aspect-ratio: 9 / 19;
+  transform: rotateY(var(--ry)) rotateX(7deg) rotateZ(var(--rz));
+  transform-style: preserve-3d;
+  animation: phone-float 6s ease-in-out infinite;
+}
+
+@keyframes phone-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+.phone__body {
+  position: absolute;
+  inset: 0;
+  padding: 10px;
+  border-radius: 46px;
+  background: linear-gradient(145deg, #4b5a7d, #0f172a 38%, #1e293b 68%, #7c8aa5);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.28),
+    inset 0 0 0 6px #070b1c,
+    0 50px 90px -24px rgba(0, 0, 0, 0.85),
+    0 0 70px -10px rgba(56, 189, 248, 0.35);
+}
+
+.phone__screen {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 37px;
+  background:
+    radial-gradient(120% 55% at 85% 0%, rgba(37, 99, 235, 0.4), transparent 60%),
+    radial-gradient(90% 50% at 0% 100%, rgba(139, 92, 246, 0.22), transparent 60%),
+    linear-gradient(180deg, #071233, #030816);
+}
+
+/* a sheen across the glass */
+.phone__screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.04) 100%);
+}
+
+.phone__status {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 10px 24px 0 26px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.phone__island {
+  position: absolute;
+  left: 50%;
+  top: 9px;
+  width: 86px;
+  height: 25px;
+  margin-left: -43px;
+  border-radius: 20px;
+  background: #000;
+}
+
+.phone__icons {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.phone__icons i {
+  display: block;
+  width: 4px;
+  border-radius: 1px;
+  background: var(--fg);
+}
+
+.phone__icons i:nth-child(1) {
+  height: 5px;
+}
+
+.phone__icons i:nth-child(2) {
+  height: 8px;
+}
+
+.phone__icons i:nth-child(3) {
+  width: 16px;
+  height: 8px;
+  margin-left: 4px;
+  border-radius: 2px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--fg);
+}
+
+.phone__app {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px 6px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.phone__mark {
+  width: 10px;
+  height: 26px;
+  fill: var(--fg);
+}
+
+.phone__viewport {
+  position: relative;
+  overflow: hidden;
+}
+
+.phone__pages {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+
+.phone__home {
+  justify-self: center;
+  width: 110px;
+  height: 4px;
+  margin: 8px 0 10px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.phone__shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -70px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(37, 99, 235, 0.45), rgba(37, 99, 235, 0));
+  filter: blur(14px);
+  transform: translateZ(-60px);
+}
+
+/* ── A stage (a phone page, or a card in the list) ────────────────────── */
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stage--page {
+  height: 100%;
+  padding: 16px 22px 18px;
+}
+
+.stage__no {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.stage__no span {
+  color: var(--cyan);
+}
+
+.stage__metric {
+  display: grid;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.stage__value {
+  font-size: 2.7rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.stage__unit {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+}
+
+.stage__title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.stage__text {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--fg-2);
+}
+
+.stage__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage__chips li {
+  padding: 5px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--fg-2);
+}
+
+.stage__funnel {
+  height: 6px;
+  margin-top: auto;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.stage__funnel span {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan), var(--violet));
+}
+
+/* ── The list (phones, tablets, "reduce motion") ──────────────────────── */
+.proc__stack {
+  display: grid;
+  gap: 30px;
+  padding-top: clamp(90px, 14vh, 150px);
+  padding-bottom: clamp(60px, 10vh, 110px);
+}
+
+.proc__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage--card {
+  padding: 26px 24px 24px;
+  border-radius: 24px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+}
+
+.stage--card .stage__value {
+  font-size: 2.6rem;
+}
+
+.stage--card .stage__text {
+  font-size: 0.92rem;
+}
+
+.stage--card .stage__chips li {
+  font-size: 0.72rem;
+}
+
+.stage--card .stage__funnel {
+  margin-top: 10px;
+}
+
+@media (max-height: 780px) {
+  .proc__copy {
+    gap: 18px;
+  }
+
+  .proc__copy .sh__intro {
+    display: none;
+  }
+}

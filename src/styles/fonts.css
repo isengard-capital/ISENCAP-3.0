@@ -1,0 +1,152 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ISENGARD CAPITAL — THE ONLY PLACE A FONT IS DEFINED ON THIS SITE
+   src/styles/fonts.css   ·   imported FIRST in src/main.jsx
+   ═══════════════════════════════════════════════════════════════════════════
+
+   ONE TYPEFACE, EVERYWHERE: Avenir Next LT Pro.
+   Headlines, body, buttons, form fields, numbers — all of it. tokens.css
+   points both --font-sans and --font-serif at this one family, and §3 below
+   forces it on every element so no component can opt out.
+
+   ── WHERE THE FILES GO ─────────────────────────────────────────────────────
+     <project root>/public/fonts/Avenir_Next_LT_Pro/
+         AvenirNextLTPro-Regular.ttf
+         AvenirNextLTPro-It.ttf
+         AvenirNextLTPro-Demi.ttf
+         AvenirNextLTPro-DemiIt.ttf      ← no hyphen before "It"
+         AvenirNextLTPro-Bold.ttf
+         AvenirNextLTPro-Bold-It.ttf     ← hyphen before "It"
+   public/ sits next to index.html (NOT inside src/). Vite serves it at the
+   site root, so public/fonts/… is requested as /fonts/…, and `npm run build`
+   copies it into dist/fonts/ untouched. Names are case-sensitive on the
+   Linux host this deploys to.
+
+   ── LOAD ORDER (each face) ─────────────────────────────────────────────────
+     1. local()   — the copy installed on the visitor's own computer, if any.
+                    No download at all.
+     2. url()     — your file from public/fonts/ on this site.
+     3. url()     — SECOND REMOTE SOURCE (optional, commented out below).
+                    Avenir Next is a Monotype font and is NOT on Google Fonts,
+                    so there is no Google URL to fall back to. If you want a
+                    second copy, host it somewhere you control (a CDN bucket,
+                    or the kit URL Monotype gives you with a web licence) and
+                    paste that URL on the marked line in each rule.
+   A src: list is tried strictly left to right; anything that fails is
+   skipped silently.
+
+   ── NO OTHER FONT, EVER ────────────────────────────────────────────────────
+   There is deliberately no generic fallback (no Arial, no system-ui). If every
+   source above fails, text renders in the browser default (Times New Roman)
+   — loud on purpose, so a missing file can never ship unnoticed.
+   "Times New Roman" = "the Avenir file did not load". Check the folder and
+   the file names first. ("Failed to decode downloaded font" in the console
+   means the file is MISSING: Vite answered with index.html instead.)
+
+   ── ⚠ LICENCE — READ BEFORE DEPLOYING ──────────────────────────────────────
+   If these .ttf files came from Microsoft 365 / Office cloud fonts, that
+   licence covers desktop use only. Serving them from a public website is web
+   embedding and needs a Monotype WEB font licence. Fine on localhost; buy the
+   web licence before isengardcap.com goes live. When you have it: drop in the
+   licensed .woff2 files, change the six url()s to .woff2 and format("woff2").
+   Nothing else changes.
+
+   ── WEIGHTS ────────────────────────────────────────────────────────────────
+   The site's CSS asks for 400, 500, 600 and 700:
+       400–500  → Regular   (500 resolves down to the 400 face)
+       600      → Demi
+       700+     → Bold
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+
+/* ─── 1. UPRIGHT ─────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Avenir Next LT Pro";
+  src: local("Avenir Next LT Pro"),
+       local("Avenir Next LT Pro Regular"),
+       local("AvenirNextLTPro-Regular"),
+       url("/fonts/Avenir_Next_LT_Pro/AvenirNextLTPro-Regular.ttf") format("truetype")
+       /* , url("https://YOUR-CDN/fonts/AvenirNextLTPro-Regular.ttf") format("truetype") */;
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  size-adjust: 105%; /* Avenir's small x-height reads ~5% smaller than other sans at the same size */
+}
+@font-face {
+  font-family: "Avenir Next LT Pro";
+  src: local("Avenir Next LT Pro Demi"),
+       local("AvenirNextLTPro-Demi"),
+       url("/fonts/Avenir_Next_LT_Pro/AvenirNextLTPro-Demi.ttf") format("truetype")
+       /* , url("https://YOUR-CDN/fonts/AvenirNextLTPro-Demi.ttf") format("truetype") */;
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+  size-adjust: 105%; /* Avenir's small x-height reads ~5% smaller than other sans at the same size */
+}
+@font-face {
+  font-family: "Avenir Next LT Pro";
+  src: local("Avenir Next LT Pro Bold"),
+       local("AvenirNextLTPro-Bold"),
+       url("/fonts/Avenir_Next_LT_Pro/AvenirNextLTPro-Bold.ttf") format("truetype")
+       /* , url("https://YOUR-CDN/fonts/AvenirNextLTPro-Bold.ttf") format("truetype") */;
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+  size-adjust: 105%; /* Avenir's small x-height reads ~5% smaller than other sans at the same size */
+}
+
+
+/* ─── 2. ITALIC ──────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Avenir Next LT Pro";
+  src: local("Avenir Next LT Pro Italic"),
+       local("AvenirNextLTPro-It"),
+       url("/fonts/Avenir_Next_LT_Pro/AvenirNextLTPro-It.ttf") format("truetype")
+       /* , url("https://YOUR-CDN/fonts/AvenirNextLTPro-It.ttf") format("truetype") */;
+  font-weight: 400;
+  font-style: italic;
+  font-display: block;
+  size-adjust: 105%; /* Avenir's small x-height reads ~5% smaller than other sans at the same size */
+}
+@font-face {
+  font-family: "Avenir Next LT Pro";
+  src: local("Avenir Next LT Pro Demi Italic"),
+       local("AvenirNextLTPro-DemiIt"),
+       url("/fonts/Avenir_Next_LT_Pro/AvenirNextLTPro-DemiIt.ttf") format("truetype")
+       /* , url("https://YOUR-CDN/fonts/AvenirNextLTPro-DemiIt.ttf") format("truetype") */;
+  font-weight: 600;
+  font-style: italic;
+  font-display: block;
+  size-adjust: 105%; /* Avenir's small x-height reads ~5% smaller than other sans at the same size */
+}
+@font-face {
+  font-family: "Avenir Next LT Pro";
+  src: local("Avenir Next LT Pro Bold Italic"),
+       local("AvenirNextLTPro-BoldIt"),
+       url("/fonts/Avenir_Next_LT_Pro/AvenirNextLTPro-Bold-It.ttf") format("truetype")
+       /* , url("https://YOUR-CDN/fonts/AvenirNextLTPro-Bold-It.ttf") format("truetype") */;
+  font-weight: 700;
+  font-style: italic;
+  font-display: block;
+  size-adjust: 105%; /* Avenir's small x-height reads ~5% smaller than other sans at the same size */
+}
+
+
+/* ─── 3. ONE FONT, EVERYWHERE, NO EXCEPTIONS ─────────────────────────────────
+   `!important` beats every component stylesheet and every React inline
+   style, so nothing on the site can bring its own face. Form controls are
+   listed because browsers do not let them inherit type by default. */
+html, body, #root,
+*, *::before, *::after,
+input, select, textarea, button, optgroup, option,
+h1, h2, h3, h4, h5, h6,
+pre, code, kbd, samp {
+  font-family: "Avenir Next LT Pro" !important;
+}
+
+/* Never fake a bold or italic — every weight/style above has a real file.
+   If one file is missing the browser uses the nearest REAL face instead of
+   smearing one. */
+html, body {
+  font-synthesis: none;
+  -webkit-font-synthesis: none;
+}

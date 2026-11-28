@@ -1,0 +1,388 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Investor sign-in — set like prichard.hu's contact form: a blue spaced
+   label, underlined fields, and a full-width gradient pill.
+   (Shared by the sign-in, signed-in and password-reset cards.)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.login-card {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  isolation: isolate;
+}
+
+/* a line of light that runs along the top edge while the card works */
+.login-card::before {
+  content: '';
+  position: absolute;
+  inset: -14px 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--violet), transparent);
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.login-card[aria-busy='true']::before {
+  opacity: 1;
+  animation: lc-scan 1.1s var(--ease-io) infinite;
+}
+
+@keyframes lc-scan {
+  from {
+    background-position: -60% 0;
+  }
+  to {
+    background-position: 160% 0;
+  }
+}
+
+/* the target of every "Investor login" link — clears the header */
+.login-card__anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  scroll-margin-top: calc(var(--header-h) + 60px);
+}
+
+.login-card__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.login-card__badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  color: #fff;
+  box-shadow: var(--shadow-btn);
+}
+
+.login-card__badge svg {
+  width: 19px;
+  height: 19px;
+}
+
+.login-card__eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--signal-label);
+}
+
+.login-card__title {
+  margin-top: 4px;
+  font-size: var(--t-xl);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.login-card__sub {
+  max-width: 48ch;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--fg-3);
+}
+
+.login-card__fields {
+  display: grid;
+  gap: 18px;
+}
+
+/* ── one field: a label, and a line to write on ───────────────────────── */
+.lc-field {
+  display: grid;
+  gap: 4px;
+}
+
+.lc-field__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--fg-2);
+}
+
+.lc-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lc-field__icon {
+  position: absolute;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  color: var(--fg-4);
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.lc-field__input {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 0 10px 30px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg);
+  font-size: 1rem;
+  outline: none;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.lc-field__control--trailing .lc-field__input {
+  padding-right: 46px;
+}
+
+.lc-field__input::placeholder {
+  color: var(--fg-4);
+}
+
+.lc-field__input:hover:not(:disabled) {
+  border-bottom-color: rgba(255, 255, 255, 0.55);
+}
+
+.lc-field__input:focus {
+  border-bottom-color: var(--cyan);
+  box-shadow: 0 1px 0 0 var(--cyan);
+}
+
+.lc-field__control:focus-within .lc-field__icon {
+  color: var(--cyan);
+}
+
+.lc-field__input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.lc-field.is-invalid .lc-field__input {
+  border-bottom-color: var(--neg);
+  box-shadow: 0 1px 0 0 var(--neg);
+}
+
+.lc-field.is-invalid .lc-field__icon {
+  color: var(--neg);
+}
+
+/* browsers paint autofilled fields their own colour — keep them dark */
+.lc-field__input:-webkit-autofill,
+.lc-field__input:-webkit-autofill:hover,
+.lc-field__input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--fg);
+  -webkit-box-shadow: 0 0 0 1000px #08102a inset;
+  caret-color: var(--fg);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.lc-field__error,
+.lc-field__note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.lc-field__error {
+  color: var(--neg);
+}
+
+.lc-field__note {
+  color: var(--warn);
+}
+
+.lc-field__error svg,
+.lc-field__note svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.lc-field__toggle {
+  position: absolute;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--fg-3);
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.lc-field__toggle:hover:not(:disabled) {
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lc-field__toggle[aria-pressed='true'] {
+  color: var(--cyan);
+}
+
+.lc-field__toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── the gradient pill ────────────────────────────────────────────────── */
+.login-card__submit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 4px;
+  border-radius: 50px;
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: var(--shadow-btn);
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    opacity 0.3s ease;
+}
+
+.login-card__submit::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: 300%;
+  background: var(--grad-btn);
+  background-size: 33.333% 100%;
+  animation: btn-flow 4.5s linear infinite;
+}
+
+.login-card__submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.45);
+}
+
+.login-card__submit svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.4s var(--ease);
+}
+
+.login-card__submit:hover:not(:disabled) svg:last-child {
+  transform: translateX(3px);
+}
+
+.login-card__submit:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.login-card__spin {
+  animation: hd-spin 0.9s linear infinite;
+}
+
+@keyframes hd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── notices ──────────────────────────────────────────────────────────── */
+.login-card__live:empty {
+  display: none;
+}
+
+.login-card__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: var(--fg-2);
+}
+
+.login-card__notice svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+}
+
+.login-card__notice--info svg {
+  color: var(--sky);
+}
+
+.login-card__notice--error {
+  background: rgba(var(--neg-rgb), 0.08);
+  border-color: rgba(var(--neg-rgb), 0.3);
+}
+
+.login-card__notice--error svg {
+  color: var(--neg);
+}
+
+.login-card__notice--success {
+  background: rgba(52, 211, 153, 0.08);
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.login-card__notice--success svg {
+  color: var(--pos);
+}
+
+/* ── the small print ──────────────────────────────────────────────────── */
+.login-card__foot {
+  display: grid;
+  gap: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--fg-4);
+}
+
+.login-card__secure {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-card__secure svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--sky);
+}
+
+.login-card__help a {
+  color: var(--sky);
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.login-card__help a:hover {
+  color: var(--fg);
+}
